@@ -2319,3 +2319,21 @@ li {
     padding: 6px 8px;
   }
 }
+
+/* Real photo credits on coat atlas cards */
+.coat-photo-credit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 10px 5px;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: rgba(255, 253, 249, 0.92);
+  background: linear-gradient(180deg, transparent, rgba(43, 34, 28, 0.72));
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.coat-photo-credit:hover { text-decoration: underline; }
