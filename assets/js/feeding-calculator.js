@@ -15,6 +15,7 @@
   var elWetGrams = document.getElementById('wetGrams');
   var elWetKcal = document.getElementById('wetKcal');
   var elMeals = document.getElementById('mealsPerDay');
+  var elError = document.getElementById('feedErrorBox');
 
   var outRer = document.getElementById('outRer');
   var outMer = document.getElementById('outMer');
@@ -27,15 +28,15 @@
   var outWetNote = document.getElementById('outWetNote');
   var outAdvice = document.getElementById('outAdvice');
   var btnCopy = document.getElementById('copyFeedResult');
+  var btnPrint = document.getElementById('printFeedResult');
 
-  // MER multipliers calibrated for Maine Coon slow growth curve
   var STAGE_FACTORS = {
-    kitten_early: { intact: 2.5, neutered: 2.25, label: '2–4月龄幼猫快速生长期' },
-    kitten_mid:   { intact: 2.0, neutered: 1.75, label: '4–8月龄幼猫成长期' },
-    junior_mc:    { intact: 1.6, neutered: 1.4,  label: '8–18月龄缅因青年生长期' },
-    subadult_mc:  { intact: 1.4, neutered: 1.25, label: '1.5–4岁缅因骨架定型期' },
+    kitten_early: { intact: 2.5,  neutered: 2.25, label: '2–4月龄幼猫快速生长期' },
+    kitten_mid:   { intact: 2.0,  neutered: 1.75, label: '4–8月龄幼猫成长期' },
+    junior_mc:    { intact: 1.6,  neutered: 1.4,  label: '8–18月龄缅因青年生长期' },
+    subadult_mc:  { intact: 1.4,  neutered: 1.25, label: '1.5–4岁缅因骨架定型期' },
     adult:        { intact: 1.35, neutered: 1.15, label: '4–7岁成年维持期' },
-    senior:       { intact: 1.2, neutered: 1.05, label: '7岁以上熟龄期' }
+    senior:       { intact: 1.2,  neutered: 1.05, label: '7岁以上熟龄期' }
   };
 
   var BCS_FACTORS = {
@@ -49,10 +50,28 @@
     return checked ? checked.value : 'neutered';
   }
 
-  function clampNum(val, min, max, fallback) {
-    var n = parseFloat(val);
-    if (isNaN(n)) return fallback;
-    return Math.min(max, Math.max(min, n));
+  function showError(msg) {
+    if (!elError) return;
+    if (msg) {
+      elError.textContent = msg;
+      elError.style.display = 'block';
+    } else {
+      elError.textContent = '';
+      elError.style.display = 'none';
+    }
+  }
+
+  function validateNum(raw, min, max, label, unit, fallback, errs) {
+    var n = parseFloat(raw);
+    if (isNaN(n)) {
+      errs.push(label + '请输入有效数字（已暂按 ' + fallback + unit + ' 估算）。');
+      return fallback;
+    }
+    if (n < min || n > max) {
+      errs.push(label + '正常填写范围为 ' + min + ' – ' + max + unit + '（已按边界值校正展示）。');
+      return Math.min(max, Math.max(min, n));
+    }
+    return n;
   }
 
   function buildAdvice(stage, neutered, bcs, weight, wetGrams, dryGrams) {
@@ -93,14 +112,17 @@
   var lastSummaryText = '';
 
   function calculate() {
-    var weight = clampNum(elWeight.value, 0.5, 16, 6.5);
+    var errs = [];
+    var weight = validateNum(elWeight.value, 0.5, 16, '当前体重', ' kg', 6.5, errs);
     var stage = elStage.value in STAGE_FACTORS ? elStage.value : 'junior_mc';
     var neutered = getNeuterStatus();
     var bcs = elBcs.value in BCS_FACTORS ? elBcs.value : 'ideal';
-    var dryKcal = clampNum(elDryKcal.value, 2800, 5200, 3950);
-    var wetGrams = clampNum(elWetGrams.value, 0, 600, 85);
-    var wetKcal = clampNum(elWetKcal.value, 40, 220, 95);
+    var dryKcal = validateNum(elDryKcal.value, 2800, 5200, '干粮热量密度', ' kcal/kg', 3950, errs);
+    var wetGrams = validateNum(elWetGrams.value, 0, 600, '每日湿粮克重', ' g', 85, errs);
+    var wetKcal = validateNum(elWetKcal.value, 40, 220, '湿粮热量', ' kcal/100g', 95, errs);
     var meals = parseInt(elMeals.value, 10) || 3;
+
+    showError(errs.join(' '));
 
     var rer = 70 * Math.pow(weight, 0.75);
     var stageObj = STAGE_FACTORS[stage];
@@ -158,13 +180,12 @@
     ].join('\n');
   }
 
-  // Preset buttons
   var presetBtns = document.querySelectorAll('[data-preset]');
   var PRESETS = {
-    kitten:     { weight: 2.6, stage: 'kitten_mid', neutered: 'intact', bcs: 'ideal', dryKcal: 4100, wetGrams: 85, wetKcal: 100, meals: 4 },
-    junior:     { weight: 6.5, stage: 'junior_mc',  neutered: 'neutered', bcs: 'ideal', dryKcal: 3950, wetGrams: 85, wetKcal: 95,  meals: 3 },
-    adult:      { weight: 8.2, stage: 'adult',      neutered: 'neutered', bcs: 'ideal', dryKcal: 3900, wetGrams: 100, wetKcal: 90, meals: 3 },
-    overweight: { weight: 9.5, stage: 'adult',      neutered: 'neutered', bcs: 'overweight', dryKcal: 3700, wetGrams: 120, wetKcal: 85, meals: 3 }
+    kitten:     { weight: 2.6, stage: 'kitten_mid', neutered: 'intact',   bcs: 'ideal',      dryKcal: 4100, wetGrams: 85,  wetKcal: 100, meals: 4 },
+    junior:     { weight: 6.5, stage: 'junior_mc',  neutered: 'neutered', bcs: 'ideal',      dryKcal: 3950, wetGrams: 85,  wetKcal: 95,  meals: 3 },
+    adult:      { weight: 8.2, stage: 'adult',      neutered: 'neutered', bcs: 'ideal',      dryKcal: 3900, wetGrams: 100, wetKcal: 90,  meals: 3 },
+    overweight: { weight: 9.5, stage: 'adult',      neutered: 'neutered', bcs: 'overweight', dryKcal: 3700, wetGrams: 120, wetKcal: 85,  meals: 3 }
   };
 
   for (var p = 0; p < presetBtns.length; p++) {
@@ -193,32 +214,16 @@
 
   if (btnCopy) {
     btnCopy.addEventListener('click', function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lastSummaryText).then(function () {
-          if (window.MaineCoonSite) window.MaineCoonSite.showToast('已复制测算结果，可直接粘贴记录');
-        }).catch(function () {
-          fallbackCopy(lastSummaryText);
-        });
-      } else {
-        fallbackCopy(lastSummaryText);
+      if (window.MaineCoonSite && window.MaineCoonSite.copyText) {
+        window.MaineCoonSite.copyText(lastSummaryText, '已复制测算结果，可直接粘贴记录');
       }
     });
   }
 
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      if (window.MaineCoonSite) window.MaineCoonSite.showToast('已复制测算结果');
-    } catch (e) {
-      if (window.MaineCoonSite) window.MaineCoonSite.showToast('复制失败，请手动选中结果文本');
-    }
-    document.body.removeChild(ta);
+  if (btnPrint) {
+    btnPrint.addEventListener('click', function () {
+      window.print();
+    });
   }
 
   calculate();

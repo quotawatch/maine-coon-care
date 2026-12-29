@@ -1,5 +1,5 @@
 /* ==========================================================================
-   缅因大哥养护站 — 疫苗驱虫提醒表生成器 (Pure Frontend + 可打印 + ICS日历导出)
+   缅因大哥养护站 — 疫苗驱虫提醒表生成器 (Pure Frontend + 校验 + 复制 + 打印 + ICS)
    ========================================================================== */
 (function () {
   'use strict';
@@ -15,11 +15,13 @@
   var elShotDone = document.getElementById('firstShotDone');
   var elShotWrap = document.getElementById('firstShotDateWrap');
   var elShotDate = document.getElementById('firstShotDate');
+  var elError = document.getElementById('scheduleErrorBox');
 
   var outTitle = document.getElementById('scheduleTitle');
   var outMeta = document.getElementById('scheduleMeta');
   var vaccineBody = document.getElementById('vaccineTableBody');
   var dewormBody = document.getElementById('dewormTableBody');
+  var btnCopy = document.getElementById('copyScheduleBtn');
   var btnPrint = document.getElementById('printScheduleBtn');
   var btnIcs = document.getElementById('exportIcsBtn');
 
@@ -46,8 +48,7 @@
   }
 
   function addMonths(date, months) {
-    var d = new Date(date.getFullYear(), date.getMonth() + months, date.getDate());
-    return d;
+    return new Date(date.getFullYear(), date.getMonth() + months, date.getDate());
   }
 
   function maxDate(a, b) {
@@ -68,7 +69,17 @@
     return '约 ' + months + ' 月龄';
   }
 
-  // Initialize sensible default dates (e.g., 10-week-old Maine Coon arriving today)
+  function showError(msg) {
+    if (!elError) return;
+    if (msg) {
+      elError.textContent = msg;
+      elError.style.display = 'block';
+    } else {
+      elError.textContent = '';
+      elError.style.display = 'none';
+    }
+  }
+
   var today = new Date();
   today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   if (!elBirth.value) {
@@ -82,6 +93,7 @@
   }
 
   var currentEvents = [];
+  var lastTextSummary = '';
 
   function toggleFirstShot() {
     if (elShotWrap) {
@@ -91,24 +103,41 @@
 
   function generate() {
     toggleFirstShot();
+    var warns = [];
     var nick = (elName.value || '').trim() || '缅因大哥';
-    var birth = parseDate(elBirth.value) || addDays(today, -70);
-    var home = parseDate(elHome.value) || today;
+    var birth = parseDate(elBirth.value);
+    var home = parseDate(elHome.value);
     var env = elEnv.value || 'indoor';
     var dewormMode = elDeworm.value || 'standard';
     var shotDone = elShotDone.value === 'yes';
     var shot1Manual = parseDate(elShotDate.value);
 
-    // Ensure home date isn't before birth date for display sanity
+    if (!birth) {
+      birth = addDays(today, -70);
+      warns.push('出生日期无效，已暂按 10 周前推算。');
+    }
+    if (!home) {
+      home = today;
+      warns.push('到家日期无效，已暂按今日推算。');
+    }
     if (home.getTime() < birth.getTime()) {
+      warns.push('到家日期不能早于出生日期，已暂按出生日期对齐展示，请修正日期。');
       home = birth;
     }
+    if (shotDone) {
+      if (!shot1Manual) {
+        warns.push('请选择已接种第 1 针猫三联的日期。');
+      } else if (shot1Manual.getTime() < birth.getTime()) {
+        warns.push('首针接种日期早于出生日期，请核对日期后再打印。');
+        shot1Manual = addDays(birth, 56);
+      }
+    }
+    showError(warns.join(' '));
 
     var envText = env === 'outdoor' ? '偶尔外出/接触阳台草地' : (env === 'multi' ? '多猫共同生活' : '纯室内饲养');
     outTitle.textContent = nick + ' · 疫苗与驱虫养护提醒表';
     outMeta.textContent = '出生日期：' + formatCN(birth) + ' ｜ 到家日期：' + formatCN(home) + ' ｜ 环境：' + envText;
 
-    // Build vaccine & checkup timeline
     var rows = [];
     var adaptEnd = addDays(home, 10);
     rows.push({
@@ -147,7 +176,6 @@
       tag: '核心免疫'
     });
 
-    // Shot 3 should be at least 21 days after shot2 AND ideally >= 16 weeks (112 days) of age
     var shot3 = maxDate(addDays(shot2, 21), addDays(birth, 112));
     rows.push({
       date: shot3,
@@ -187,6 +215,11 @@
 
     vaccineBody.innerHTML = '';
     currentEvents = [];
+    var textLines = [
+      '【' + nick + ' · 疫苗与驱虫养护提醒表】',
+      outMeta.textContent,
+      '--- 核心免疫与体检 ---'
+    ];
 
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
@@ -198,6 +231,7 @@
         '<td>' + escapeHtml(r.detail) + '</td>' +
         '<td style="white-space:nowrap;">☐ 已完成</td>';
       vaccineBody.appendChild(tr);
+      textLines.push(dateStr + '｜' + r.title);
 
       currentEvents.push({
         date: r.date,
@@ -206,9 +240,9 @@
       });
     }
 
-    // Build 12-month deworming schedule
     var firstDeworm = maxDate(addDays(birth, 49), addDays(home, 7));
     dewormBody.innerHTML = '';
+    textLines.push('--- 未来 12 个月驱虫节点 ---');
 
     for (var m = 0; m < 12; m++) {
       var dDate = addMonths(firstDeworm, m);
@@ -235,6 +269,7 @@
         '<td>' + noteText + '</td>' +
         '<td style="white-space:nowrap;">☐ 体重____kg</td>';
       dewormBody.appendChild(dtr);
+      textLines.push('第' + (m + 1) + '次 ' + formatCN(dDate) + '｜' + typeLabel);
 
       if (m < 6 || isBoth) {
         currentEvents.push({
@@ -244,6 +279,9 @@
         });
       }
     }
+
+    textLines.push('提示：仅作日常日期参考，不替代执业兽医诊断与免疫方案。');
+    lastTextSummary = textLines.join('\n');
   }
 
   function escapeHtml(str) {
@@ -296,6 +334,14 @@
 
   form.addEventListener('input', generate);
   form.addEventListener('change', generate);
+
+  if (btnCopy) {
+    btnCopy.addEventListener('click', function () {
+      if (window.MaineCoonSite && window.MaineCoonSite.copyText) {
+        window.MaineCoonSite.copyText(lastTextSummary, '已复制文字版疫苗驱虫计划表');
+      }
+    });
+  }
 
   if (btnPrint) {
     btnPrint.addEventListener('click', function () {

@@ -7,6 +7,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/search.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://quotawatch.github.io/maine-coon-care/feeding/index.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -26,6 +32,18 @@
   </url>
   <url>
     <loc>https://quotawatch.github.io/maine-coon-care/feeding/hydration-urinary.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/feeding/kitten-homecoming-checklist.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/feeding/weight-control-feeding-plan.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -55,6 +73,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/grooming/bathing-frequency.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/grooming/comb-comparison.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://quotawatch.github.io/maine-coon-care/gear/index.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -74,6 +104,18 @@
   </url>
   <url>
     <loc>https://quotawatch.github.io/maine-coon-care/gear/scratcher-fountain-guide.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/gear/cat-litter-selection.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/gear/scratcher-furniture-protection.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -103,6 +145,36 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/health/hairball-prevention.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/health/neutering-care.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/breed/index.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/breed/compare-norwegian-siberian.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/breed/buying-pitfalls.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://quotawatch.github.io/maine-coon-care/diary/index.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -127,6 +199,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/diary/summer-heat-diary.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/diary/travel-boarding-diary.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://quotawatch.github.io/maine-coon-care/tools/index.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -146,6 +230,18 @@
   </url>
   <url>
     <loc>https://quotawatch.github.io/maine-coon-care/tools/shedding-checklist.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/tools/cat-age-converter.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://quotawatch.github.io/maine-coon-care/tools/weight-tracker.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>

@@ -36,7 +36,7 @@
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "All",
   "url": "https://quotawatch.github.io/maine-coon-care/tools/shedding-checklist.html",
-  "description": "可勾选并本地保存进度的缅因猫掉毛清理周清单，支持常规维持与换毛季加强双模式及自定义清理任务。"
+  "description": "可勾选并本地保存进度的缅因猫掉毛清理周清单，支持常规维持与换毛季加强双模式、复制打印及自定义清理任务。"
 }
 </script>
 <script type="application/ld+json">
@@ -81,27 +81,30 @@
       </a>
 
       <nav class="desktop-nav" aria-label="主导航">
-        <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../diary/index.html">缪缪日记</a><a href="../tools/index.html" class="nav-tools-cta is-active">养护工具</a>
+        <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../breed/index.html">品种鉴别</a><a href="../diary/index.html">缪缪日记</a><a href="../search.html" class="nav-search-link">🔍 搜索</a><a href="../tools/index.html" class="nav-tools-cta is-active">5款工具</a>
       </nav>
 
-      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
-        <span aria-hidden="true">☰</span>
-        <span>导航</span>
-      </button>
+      <div class="header-actions-mobile">
+        <a class="header-search-mini" href="../search.html" aria-label="站内搜索" title="站内搜索">🔍</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+          <span aria-hidden="true">☰</span>
+          <span>导航</span>
+        </button>
+      </div>
     </div>
 
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="container">
         <div class="mobile-nav-group">
-          <div class="mobile-nav-title">五大养护栏目</div>
+          <div class="mobile-nav-title">六大养护栏目</div>
           <div class="mobile-nav-grid">
-            <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../diary/index.html">缪缪日记</a>
+            <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../breed/index.html">品种鉴别</a><a href="../diary/index.html">缪缪日记</a>
           </div>
         </div>
         <div class="mobile-nav-group" style="margin-bottom:0;">
-          <div class="mobile-nav-title">纯前端实用工具</div>
+          <div class="mobile-nav-title">站内搜索与 5 款实用工具</div>
           <div class="mobile-nav-grid">
-            <a href="../tools/index.html">全部工具</a><a href="../tools/feeding-calculator.html">喂养量计算器</a><a href="../tools/vaccine-schedule.html">疫苗驱虫表</a><a href="../tools/shedding-checklist.html" class="is-active">掉毛清理清单</a>
+            <a href="../search.html">🔍 站内搜索</a><a href="../tools/index.html">🧰 全部工具</a><a href="../tools/feeding-calculator.html">🥣 喂养量计算器</a><a href="../tools/vaccine-schedule.html">💉 疫苗驱虫表</a><a href="../tools/shedding-checklist.html" class="is-active">🪮 掉毛清理清单</a><a href="../tools/cat-age-converter.html">🎂 猫龄转人龄</a><a href="../tools/weight-tracker.html">⚖️ 体重记录表</a>
           </div>
         </div>
       </div>
@@ -111,7 +114,7 @@
   <main id="mainContent">
     
 <div class="container">
-  <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../index.html">首页</a><span aria-hidden="true">/</span><a href="../tools/index.html">养护工具</a><span aria-hidden="true">/</span><span aria-current="page">掉毛清理周清单</span></nav>
+  <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../index.html">首页</a><span aria-hidden="true">›</span><a href="../tools/index.html">养护工具</a><span aria-hidden="true">›</span><span aria-current="page">掉毛清理周清单</span></nav>
 
   <section class="hub-banner no-print">
     <span class="pill pill-sage">🪮 本地浏览器自动保存 · 换毛季可切换</span>
@@ -138,10 +141,11 @@
 
     <div id="checklistGroupsRoot"></div>
 
-    <form id="customTaskForm" class="callout no-print" style="margin-top:22px;" aria-label="添加自定义清理项">
+    <form id="customTaskForm" class="callout no-print" style="margin-top:22px;" aria-label="添加自定义清理项" novalidate>
       <div class="callout-title">➕ 添加你家专属的除毛/清理事项</div>
+      <div id="checklistErrorBox" class="form-error" style="margin-top:8px;" role="alert"></div>
       <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;">
-        <input class="form-control" type="text" id="customTaskTitle" maxlength="60" placeholder="例如：清理阳台纱窗猫毛 / 洗猫抓板小垫子" required>
+        <input class="form-control" type="text" id="customTaskTitle" maxlength="60" placeholder="例如：清理阳台纱窗猫毛 / 洗猫抓板小垫子">
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
           <select class="form-control" id="customTaskGroup" style="max-width:260px;">
             <option value="daily">归入：每日随手维护</option>
@@ -154,10 +158,11 @@
     </form>
 
     <div class="tool-actions no-print">
-      <button type="button" id="resetChecklistBtn" class="btn btn-secondary btn-sm">🔄 重置本周勾选</button>
+      <button type="button" id="copyChecklistBtn" class="btn btn-primary btn-sm">📋 复制本周进度</button>
       <button type="button" id="printChecklistBtn" class="btn btn-soft btn-sm">🖨️ 打印清单</button>
-      <a href="../grooming/brushing-tools.html" class="btn btn-secondary btn-sm">查看梳毛工具实操</a>
-      <a href="../gear/vacuum-mite-remover.html" class="btn btn-secondary btn-sm">查看吸尘器/除螨仪要点</a>
+      <button type="button" id="resetChecklistBtn" class="btn btn-secondary btn-sm">🔄 重置本周勾选</button>
+      <a href="../grooming/comb-comparison.html" class="btn btn-secondary btn-sm">梳毛工具对比</a>
+      <a href="../gear/vacuum-mite-remover.html" class="btn btn-secondary btn-sm">吸尘器/除螨仪要点</a>
     </div>
   </div>
 
@@ -208,27 +213,31 @@
       <div class="footer-grid">
         <div>
           <h3>缅因大哥养护站</h3>
-          <p>专注大型长毛猫——缅因猫的垂直中文养护知识库与前端实用工具站。由银虎斑白爪「缅因大哥」与铲屎官大人共同整理，追求温暖、克制、可落地的日常养护指南。</p>
+          <p>专注大型长毛猫——缅因猫的垂直中文养护知识库与前端实用工具站。由银虎斑踏雪白爪「站长缪缪」与铲屎官大人共同整理，追求温暖、克制、可落地的日常养护指南。</p>
           <p style="font-size:0.8rem;opacity:0.85;">健康提示：本站所有健康与饮食内容仅作日常参考，不替代执业兽医的临床诊断与治疗；猫咪出现异常症状请及时就医。</p>
         </div>
         <div>
-          <h4>养护栏目</h4>
+          <h4>六大栏目与检索</h4>
           <ul class="footer-links">
             <li><a href="../index.html">首页总览</a></li>
-            <li><a href="../feeding/index.html">喂养指南</a></li>
-            <li><a href="../grooming/index.html">掉毛清理</a></li>
-            <li><a href="../gear/index.html">用品选购</a></li>
-            <li><a href="../health/index.html">健康记录</a></li>
-            <li><a href="../diary/index.html">缪缪日记专栏</a></li>
+            <li><a href="../search.html">站内搜索与标签</a></li>
+            <li><a href="../feeding/index.html">喂养指南（5篇）</a></li>
+            <li><a href="../grooming/index.html">掉毛清理（5篇）</a></li>
+            <li><a href="../gear/index.html">用品选购（5篇）</a></li>
+            <li><a href="../health/index.html">健康记录（5篇）</a></li>
+            <li><a href="../breed/index.html">品种鉴别（图鉴+2篇）</a></li>
+            <li><a href="../diary/index.html">缪缪日记（5篇）</a></li>
           </ul>
         </div>
         <div>
-          <h4>纯前端工具</h4>
+          <h4>5 款纯前端工具</h4>
           <ul class="footer-links">
             <li><a href="../tools/index.html">全部工具总览</a></li>
             <li><a href="../tools/feeding-calculator.html">喂养量计算器</a></li>
             <li><a href="../tools/vaccine-schedule.html">疫苗驱虫表生成器</a></li>
             <li><a href="../tools/shedding-checklist.html">掉毛清理周清单</a></li>
+            <li><a href="../tools/cat-age-converter.html">猫龄转人龄计算器</a></li>
+            <li><a href="../tools/weight-tracker.html">缅因猫体重记录表</a></li>
           </ul>
         </div>
       </div>
@@ -248,6 +257,7 @@
 
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/shedding-checklist.js" defer></script>
-  <script async src="https://busuanzi.ibruce.com/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <script src="../assets/js/counter-fallback.js" defer></script>
+  <script defer src="https://cn.vercount.one/js"></script>
 </body>
 </html>

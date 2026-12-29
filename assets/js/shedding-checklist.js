@@ -1,5 +1,5 @@
 /* ==========================================================================
-   缅因大哥养护站 — 掉毛清理周清单 (Pure Frontend + localStorage 本地保存)
+   缅因大哥养护站 — 掉毛清理周清单 (Pure Frontend + localStorage + 复制/打印)
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,21 +10,18 @@
   var STORAGE_KEY = 'mc_shedding_checklist_v1';
 
   var DEFAULT_TASKS = [
-    // Daily
-    { id: 'd1', group: 'daily', seasonal: false, title: '重点易打结区轻梳 5 分钟', desc: '优先检查耳后、下巴围脖、前肢腋下与后腿裤毛，趁毛团还没成形先顺开。' },
-    { id: 'd2', group: 'daily', seasonal: false, title: '白爪与猫砂盆周边浮毛快扫', desc: '用小扫帚或手持吸尘器清理猫砂盆门口落毛与带出的膨润土/豆腐砂。' },
-    { id: 'd3', group: 'daily', seasonal: false, title: '沙发常卧位静电刷过一遍', desc: '睡前顺手刷走缅因大哥常趴角落的浮毛，减少毛絮飘向卧室床品。' },
-    { id: 'd4', group: 'daily', seasonal: false, title: '擦拭食水碗与观察黑下巴', desc: '长毛猫喝水吃粮易沾湿下巴，用温热湿巾擦净下颌可降低毛囊炎风险。' },
-    { id: 'd5', group: 'daily', seasonal: true,  title: '【换毛季】增加 1 次晚间钢排梳分区分层梳', desc: '春秋爆毛期底绒脱落加快，晚间安静时加梳 1 次能明显减少吐毛球频率。' },
-    { id: 'd6', group: 'daily', seasonal: true,  title: '【换毛季】留意排便带毛与吐毛情况', desc: '结合高纤维或猫草辅助排毛；若频繁干呕或精神变差请及时就医。' },
+    { id: 'd1', group: 'daily',   seasonal: false, title: '重点易打结区轻梳 5 分钟', desc: '优先检查耳后、下巴围脖、前肢腋下与后腿裤毛，趁毛团还没成形先顺开。' },
+    { id: 'd2', group: 'daily',   seasonal: false, title: '白爪与猫砂盆周边浮毛快扫', desc: '用小扫帚或手持吸尘器清理猫砂盆门口落毛与带出的膨润土/豆腐砂。' },
+    { id: 'd3', group: 'daily',   seasonal: false, title: '沙发常卧位静电刷过一遍', desc: '睡前顺手刷走缅因大哥常趴角落的浮毛，减少毛絮飘向卧室床品。' },
+    { id: 'd4', group: 'daily',   seasonal: false, title: '擦拭食水碗与观察黑下巴', desc: '长毛猫喝水吃粮易沾湿下巴，用温热湿巾擦净下颌可降低毛囊炎风险。' },
+    { id: 'd5', group: 'daily',   seasonal: true,  title: '【换毛季】增加 1 次晚间钢排梳分区分层梳', desc: '春秋爆毛期底绒脱落加快，晚间安静时加梳 1 次能明显减少吐毛球频率。' },
+    { id: 'd6', group: 'daily',   seasonal: true,  title: '【换毛季】留意排便带毛与吐毛情况', desc: '结合高纤维或猫草辅助排毛；若频繁干呕或精神变差请及时就医。' },
 
-    // Midweek
     { id: 'm1', group: 'midweek', seasonal: false, title: '全身分区分层梳透（针梳 + 钢排梳）', desc: '先用气垫针梳顺开表层毛，再用不锈钢排梳宽齿→密齿逐层检验贴皮底绒。' },
     { id: 'm2', group: 'midweek', seasonal: false, title: '检查脚底毛与屁股毛长度', desc: '适度修剪脚掌垫间过长毛发，既防在木地板跑酷打滑，也减少踏雪白爪沾砂。' },
     { id: 'm3', group: 'midweek', seasonal: false, title: '清洗猫梳齿缝与更换饮水机滤棉', desc: '拔除梳子残留皮脂毛絮并用温水肥皂洗净，保持工具清爽无异味。' },
     { id: 'm4', group: 'midweek', seasonal: true,  title: '【换毛季】空气净化器初滤网吸尘除浮毛', desc: '爆毛季滤网外层极易糊满猫毛，每周抽吸 1 次维持进风效率。' },
 
-    // Weekend
     { id: 'w1', group: 'weekend', seasonal: false, title: '全屋地面与踢脚线大吸力吸尘', desc: '重点照顾沙发底、床底、窗帘脚与墙角积毛区，减少空气二次扬毛。' },
     { id: 'w2', group: 'weekend', seasonal: false, title: '床单、被套与枕面除螨仪吸毛除螨', desc: '搭配高频拍打与热风除湿模式，同步带走织物深层浮毛与皮屑。' },
     { id: 'w3', group: 'weekend', seasonal: false, title: '猫爬架、猫抓板与窝垫表面除毛', desc: '用硅胶毛刷或宽头吸嘴清理剑麻柱与毛绒窝垫，顺便检查猫爬架螺丝松紧。' },
@@ -58,7 +55,7 @@
         };
       }
     } catch (e) {
-      // localStorage disabled or unavailable
+      // ignore
     }
     return { mode: 'normal', checked: {}, customTasks: [] };
   }
@@ -69,7 +66,7 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
-      // ignore storage quota errors gracefully
+      // ignore
     }
   }
 
@@ -82,13 +79,26 @@
   var elModeNormal = document.getElementById('modeNormalBtn');
   var elModeShedding = document.getElementById('modeSheddingBtn');
   var elResetBtn = document.getElementById('resetChecklistBtn');
+  var elCopyBtn = document.getElementById('copyChecklistBtn');
   var elPrintBtn = document.getElementById('printChecklistBtn');
   var elCustomForm = document.getElementById('customTaskForm');
   var elCustomTitle = document.getElementById('customTaskTitle');
   var elCustomGroup = document.getElementById('customTaskGroup');
+  var elError = document.getElementById('checklistErrorBox');
 
   if (elWeekLabel) {
     elWeekLabel.textContent = getWeekLabel();
+  }
+
+  function showError(msg) {
+    if (!elError) return;
+    if (msg) {
+      elError.textContent = msg;
+      elError.style.display = 'block';
+    } else {
+      elError.textContent = '';
+      elError.style.display = 'none';
+    }
   }
 
   function getActiveTasks() {
@@ -273,6 +283,26 @@
     });
   }
 
+  if (elCopyBtn) {
+    elCopyBtn.addEventListener('click', function () {
+      var activeTasks = getActiveTasks();
+      var done = 0;
+      var lines = [
+        '【缅因大哥养护站 · 掉毛清理周清单】',
+        getWeekLabel() + ' · 模式：' + (state.mode === 'shedding' ? '换毛季加强' : '常规维持')
+      ];
+      for (var i = 0; i < activeTasks.length; i++) {
+        var mark = state.checked[activeTasks[i].id] ? '[✓]' : '[ ]';
+        if (state.checked[activeTasks[i].id]) done++;
+        lines.push(mark + ' ' + activeTasks[i].title);
+      }
+      lines.push('进度：' + done + '/' + activeTasks.length + '（' + Math.round((done / activeTasks.length) * 100) + '%）');
+      if (window.MaineCoonSite && window.MaineCoonSite.copyText) {
+        window.MaineCoonSite.copyText(lines.join('\n'), '已复制本周清理清单进度');
+      }
+    });
+  }
+
   if (elPrintBtn) {
     elPrintBtn.addEventListener('click', function () {
       window.print();
@@ -282,8 +312,23 @@
   if (elCustomForm) {
     elCustomForm.addEventListener('submit', function (evt) {
       evt.preventDefault();
+      showError('');
       var title = (elCustomTitle.value || '').trim();
-      if (!title) return;
+      if (!title) {
+        showError('请先填写需要添加的清理事项名称。');
+        return;
+      }
+      if (title.length > 60) {
+        showError('事项名称请控制在 60 字以内。');
+        return;
+      }
+      var active = getActiveTasks();
+      for (var i = 0; i < active.length; i++) {
+        if (active[i].title === title) {
+          showError('清单中已有同名事项，无需重复添加。');
+          return;
+        }
+      }
       var group = elCustomGroup.value || 'daily';
       var id = 'c_' + Date.now();
       state.customTasks.push({

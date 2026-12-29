@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>缅因猫猫龄转人龄计算器（附慢成熟阶段养护） - 缅因大哥养护站</title>
+  <meta name="description" content="免费纯前端猫龄转人龄计算器：输入猫咪出生日期或年龄，换算人龄等效与生命阶段，并注明通用估算与缅因猫 3–4 年慢成熟差异。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FAF6F0">
+  <link rel="canonical" href="https://quotawatch.github.io/maine-coon-care/tools/cat-age-converter.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+  <!-- Open Graph & Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="缅因大哥养护站">
+  <meta property="og:title" content="缅因猫猫龄转人龄计算器（附慢成熟阶段养护） - 缅因大哥养护站">
+  <meta property="og:description" content="免费纯前端猫龄转人龄计算器：输入猫咪出生日期或年龄，换算人龄等效与生命阶段，并注明通用估算与缅因猫 3–4 年慢成熟差异。">
+  <meta property="og:url" content="https://quotawatch.github.io/maine-coon-care/tools/cat-age-converter.html">
+  <meta property="og:image" content="https://quotawatch.github.io/maine-coon-care/assets/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="缅因猫猫龄转人龄计算器（附慢成熟阶段养护） - 缅因大哥养护站">
+  <meta name="twitter:description" content="免费纯前端猫龄转人龄计算器：输入猫咪出生日期或年龄，换算人龄等效与生命阶段，并注明通用估算与缅因猫 3–4 年慢成熟差异。">
+  <meta name="twitter:image" content="https://quotawatch.github.io/maine-coon-care/assets/images/og-cover.png">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "缅因猫猫龄转人龄计算器 - 缅因大哥养护站",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "url": "https://quotawatch.github.io/maine-coon-care/tools/cat-age-converter.html",
+  "description": "支持出生日期或年/月输入的猫龄转人龄计算器，输出等效人龄、生命阶段、养护重点及缅因慢成熟差异解析。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://quotawatch.github.io/maine-coon-care/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "养护工具",
+      "item": "https://quotawatch.github.io/maine-coon-care/tools/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "猫龄转人龄计算器",
+      "item": "https://quotawatch.github.io/maine-coon-care/tools/cat-age-converter.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至正文内容</a>
+  
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../favicon.svg" alt="缅因大哥养护站标志" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">缅因大哥养护站</span>
+          <span class="brand-sub">缅因猫垂直养护手册</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../breed/index.html">品种鉴别</a><a href="../diary/index.html">缪缪日记</a><a href="../search.html" class="nav-search-link">🔍 搜索</a><a href="../tools/index.html" class="nav-tools-cta is-active">5款工具</a>
+      </nav>
+
+      <div class="header-actions-mobile">
+        <a class="header-search-mini" href="../search.html" aria-label="站内搜索" title="站内搜索">🔍</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+          <span aria-hidden="true">☰</span>
+          <span>导航</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="container">
+        <div class="mobile-nav-group">
+          <div class="mobile-nav-title">六大养护栏目</div>
+          <div class="mobile-nav-grid">
+            <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../breed/index.html">品种鉴别</a><a href="../diary/index.html">缪缪日记</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group" style="margin-bottom:0;">
+          <div class="mobile-nav-title">站内搜索与 5 款实用工具</div>
+          <div class="mobile-nav-grid">
+            <a href="../search.html">🔍 站内搜索</a><a href="../tools/index.html">🧰 全部工具</a><a href="../tools/feeding-calculator.html">🥣 喂养量计算器</a><a href="../tools/vaccine-schedule.html">💉 疫苗驱虫表</a><a href="../tools/shedding-checklist.html">🪮 掉毛清理清单</a><a href="../tools/cat-age-converter.html" class="is-active">🎂 猫龄转人龄</a><a href="../tools/weight-tracker.html">⚖️ 体重记录表</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    
+<div class="container">
+  <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../index.html">首页</a><span aria-hidden="true">›</span><a href="../tools/index.html">养护工具</a><span aria-hidden="true">›</span><span aria-current="page">猫龄转人龄计算器</span></nav>
+
+  <section class="hub-banner">
+    <span class="pill pill-accent">🎂 通用猫龄换算 × 缅因 3–4 年慢成熟对照</span>
+    <h1>缅因猫猫龄转人龄计算器</h1>
+    <p>输入猫咪出生日期或直接输入年/月，立即换算等效人类年龄、判定生命成长阶段，并清晰区分通用猫龄估算与缅因猫特有的 3–4 年慢成熟发育节奏。</p>
+  </section>
+
+  <div class="tool-layout">
+    <section class="tool-panel no-print" aria-label="输入猫咪年龄">
+      <h2 style="font-size:1.2rem;margin-bottom:12px;">1. 选择输入方式</h2>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <button type="button" id="modeManualTab" class="btn btn-primary btn-sm">按年 / 月输入</button>
+        <button type="button" id="modeBirthTab" class="btn btn-secondary btn-sm">按出生日期推算</button>
+      </div>
+
+      <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">快捷示例节点：</p>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-age-preset="kitten4m">4 个月幼猫</button>
+        <button type="button" class="preset-btn" data-age-preset="teen1y">1 岁抽条期</button>
+        <button type="button" class="preset-btn" data-age-preset="sub2y6m">2 岁半定型期</button>
+        <button type="button" class="preset-btn" data-age-preset="adult5y">5 岁壮年期</button>
+        <button type="button" class="preset-btn" data-age-preset="senior9y">9 岁熟龄期</button>
+      </div>
+
+      <div id="ageErrorBox" class="form-error" role="alert"></div>
+
+      <form id="ageConverterForm" novalidate>
+        <div id="panelManual">
+          <div class="grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="catYears">猫龄 · 整年（岁）</label>
+              <input class="form-control" type="number" id="catYears" min="0" max="30" step="1" value="1">
+              <span class="form-hint">范围 0 – 30 岁</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="catMonths">附加月数（个月）</label>
+              <input class="form-control" type="number" id="catMonths" min="0" max="11" step="1" value="6">
+              <span class="form-hint">范围 0 – 11 个月</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="panelBirth" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="catBirthDate">猫咪出生日期</label>
+            <input class="form-control" type="date" id="catBirthDate">
+            <span class="form-hint">自动按今日日期推算实际月龄与对应人类年龄。</span>
+          </div>
+        </div>
+      </form>
+
+      <div class="callout" style="margin-top:8px;margin-bottom:0;">
+        <div class="callout-title">📐 换算说明（通用估算与品种差异）</div>
+        <p style="font-size:0.86rem;">本站人龄换算采用主流猫科动物通用曲线：<strong>第 1 年约折合人类 15 岁，第 2 年约折合 24 岁，2 岁以后每增加 1 岁约加 4 岁</strong>。需特别注意：该曲线基于普通家猫平均成熟节奏，而缅因猫属大型慢成熟猫种，骨骼与肌肉定型会延续至 <strong>3 – 4 岁</strong>，因此在 1–3.5 岁区间不能机械套用普通成年猫的喂养限制。</p>
+      </div>
+    </section>
+
+    <section class="tool-panel" aria-label="猫龄换算结果" aria-live="polite">
+      <h2 style="font-size:1.2rem;margin-bottom:14px;">2. 换算结果与阶段养护重点</h2>
+
+      <div class="result-kpi-grid">
+        <div class="kpi-box kpi-highlight">
+          <div class="kpi-label">等效人类年龄（通用估算）</div>
+          <div class="kpi-value" id="outHumanAge">--</div>
+          <div class="kpi-sub">实际猫龄：<span id="outCatAge">--</span></div>
+        </div>
+        <div class="kpi-box kpi-highlight">
+          <div class="kpi-label">缅因生命阶段判定</div>
+          <div style="margin-bottom:6px;"><span class="pill pill-sage" id="outStageBadge">--</span></div>
+          <div style="font-size:0.9rem;font-weight:700;color:var(--ink-primary);" id="outStageName">--</div>
+        </div>
+      </div>
+
+      <div class="callout callout-diary" style="margin-top:0;">
+        <div class="callout-title">🐾 缅因慢成熟差异解析</div>
+        <p id="outMcDiff" style="font-size:0.92rem;font-family:var(--font-sans);margin-bottom:0;">--</p>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">✅ 本阶段核心养护要点</div>
+        <ul id="outCareList" style="font-size:0.9rem;margin-bottom:0;"></ul>
+      </div>
+
+      <div id="outRelatedLinks" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
+
+      <div class="tool-actions no-print">
+        <button type="button" class="btn btn-primary" id="copyAgeResult">📋 复制换算结果</button>
+        <button type="button" class="btn btn-secondary" id="printAgeResult">🖨️ 打印阶段卡</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="tool-panel" style="margin-bottom:24px;" aria-label="猫龄人龄速查对照表">
+    <h2 style="font-family:var(--font-serif);font-size:1.25rem;margin-bottom:12px;">缅因猫年龄与等效人龄速查对照表</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>猫咪实际年龄</th>
+            <th>通用人龄等效</th>
+            <th>缅因猫专属成长阶段</th>
+            <th>年度体检与喂养关键词</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>3 个月</strong></td>
+            <td>约 4 岁</td>
+            <td>幼猫离乳与社会化期</td>
+            <td>原粮过渡、基础猫三联免疫、4 餐少量多餐</td>
+          </tr>
+          <tr>
+            <td><strong>6 个月</strong></td>
+            <td>约 10 岁</td>
+            <td>换牙与抽条起步期</td>
+            <td>观察换牙牙龈、开启刷牙与梳毛脱敏</td>
+          </tr>
+          <tr>
+            <td><strong>1 岁</strong></td>
+            <td>约 15 岁</td>
+            <td>青年抽条期（尚未定型）</td>
+            <td>绝育后称重定量、1 岁首年体检与心超沟通</td>
+          </tr>
+          <tr>
+            <td><strong>2 – 3 岁</strong></td>
+            <td>约 24 – 28 岁</td>
+            <td>亚成年骨架与围脖定型期</td>
+            <td>长胸深与肌肉、BCS 评分控体态、补水防泌尿问题</td>
+          </tr>
+          <tr>
+            <td><strong>4 – 6 岁</strong></td>
+            <td>约 32 – 40 岁</td>
+            <td>壮年黄金维持期</td>
+            <td>每年 1 次全面体检、维持理想体重护髋关节</td>
+          </tr>
+          <tr>
+            <td><strong>7 – 10 岁</strong></td>
+            <td>约 44 – 56 岁</td>
+            <td>熟龄主动监测期</td>
+            <td>每 6–12 个月复查肾脏/尿检/心脏/血压</td>
+          </tr>
+          <tr>
+            <td><strong>12 – 15 岁</strong></td>
+            <td>约 64 – 76 岁</td>
+            <td>高龄舒适陪伴期</td>
+            <td>低门槛设施、温和易消化湿粮、密切记呼吸与体重</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  
+<div class="callout callout-disclaimer" role="note" aria-label="医疗健康免责声明">
+  <div class="callout-title">🩺 健康养护免责声明</div>
+  <p>本文内容仅作缅因猫日常养护与科学科普参考，<strong>不替代执业兽医的临床诊断、检验与治疗方案</strong>，亦不提供具体处方或给药剂量指导。每只猫咪体质与病史存在个体差异，若出现精神萎靡、拒食、呼吸急促、排尿异常、持续呕吐、中暑征兆或术后异常，请及时携带前往正规宠物医院就医。</p>
+</div>
+
+</div>
+
+  </main>
+
+  <button type="button" class="back-to-top no-print" id="backToTop" aria-label="返回顶部" title="返回顶部">↑</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>缅因大哥养护站</h3>
+          <p>专注大型长毛猫——缅因猫的垂直中文养护知识库与前端实用工具站。由银虎斑踏雪白爪「站长缪缪」与铲屎官大人共同整理，追求温暖、克制、可落地的日常养护指南。</p>
+          <p style="font-size:0.8rem;opacity:0.85;">健康提示：本站所有健康与饮食内容仅作日常参考，不替代执业兽医的临床诊断与治疗；猫咪出现异常症状请及时就医。</p>
+        </div>
+        <div>
+          <h4>六大栏目与检索</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">首页总览</a></li>
+            <li><a href="../search.html">站内搜索与标签</a></li>
+            <li><a href="../feeding/index.html">喂养指南（5篇）</a></li>
+            <li><a href="../grooming/index.html">掉毛清理（5篇）</a></li>
+            <li><a href="../gear/index.html">用品选购（5篇）</a></li>
+            <li><a href="../health/index.html">健康记录（5篇）</a></li>
+            <li><a href="../breed/index.html">品种鉴别（图鉴+2篇）</a></li>
+            <li><a href="../diary/index.html">缪缪日记（5篇）</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>5 款纯前端工具</h4>
+          <ul class="footer-links">
+            <li><a href="../tools/index.html">全部工具总览</a></li>
+            <li><a href="../tools/feeding-calculator.html">喂养量计算器</a></li>
+            <li><a href="../tools/vaccine-schedule.html">疫苗驱虫表生成器</a></li>
+            <li><a href="../tools/shedding-checklist.html">掉毛清理周清单</a></li>
+            <li><a href="../tools/cat-age-converter.html">猫龄转人龄计算器</a></li>
+            <li><a href="../tools/weight-tracker.html">缅因猫体重记录表</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="busuanzi-bar" aria-label="网站访问统计">
+          <span>🐾 本站总访问量 <span class="busuanzi-val" id="busuanzi_value_site_pv">--</span> 次</span>
+          <span>👥 本站总访客数 <span class="busuanzi-val" id="busuanzi_value_site_uv">--</span> 人</span>
+          <span>📖 本页阅读量 <span class="busuanzi-val" id="busuanzi_value_page_pv">--</span> 次</span>
+        </div>
+        <div>
+          <span>© 2026 缅因大哥养护站 · 纯静态中文养护站 · 内容最近核验日期：2026-12-29 · 不收集个人隐私信息</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/cat-age-converter.js" defer></script>
+  <script src="../assets/js/counter-fallback.js" defer></script>
+  <script defer src="https://cn.vercount.one/js"></script>
+</body>
+</html>

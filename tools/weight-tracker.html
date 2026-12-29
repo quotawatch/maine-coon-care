@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>缅因猫体重记录表（SVG曲线·本地保存·导出CSV） - 缅因大哥养护站</title>
+  <meta name="description" content="免费纯前端缅因猫体重记录表工具：本地保存历次称重日期与体重，自动生成 SVG 成长控重曲线，支持删除、清空、打印与 CSV 导出。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FAF6F0">
+  <link rel="canonical" href="https://quotawatch.github.io/maine-coon-care/tools/weight-tracker.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+  <!-- Open Graph & Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="缅因大哥养护站">
+  <meta property="og:title" content="缅因猫体重记录表（SVG曲线·本地保存·导出CSV） - 缅因大哥养护站">
+  <meta property="og:description" content="免费纯前端缅因猫体重记录表工具：本地保存历次称重日期与体重，自动生成 SVG 成长控重曲线，支持删除、清空、打印与 CSV 导出。">
+  <meta property="og:url" content="https://quotawatch.github.io/maine-coon-care/tools/weight-tracker.html">
+  <meta property="og:image" content="https://quotawatch.github.io/maine-coon-care/assets/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="缅因猫体重记录表（SVG曲线·本地保存·导出CSV） - 缅因大哥养护站">
+  <meta name="twitter:description" content="免费纯前端缅因猫体重记录表工具：本地保存历次称重日期与体重，自动生成 SVG 成长控重曲线，支持删除、清空、打印与 CSV 导出。">
+  <meta name="twitter:image" content="https://quotawatch.github.io/maine-coon-care/assets/images/og-cover.png">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "缅因猫体重记录表 - 缅因大哥养护站",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "url": "https://quotawatch.github.io/maine-coon-care/tools/weight-tracker.html",
+  "description": "纯前端本地保存的缅因猫体重记录表，支持 SVG 折线图、变化幅度监测、单条删除、清空及 CSV 导出。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://quotawatch.github.io/maine-coon-care/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "养护工具",
+      "item": "https://quotawatch.github.io/maine-coon-care/tools/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "缅因猫体重记录表",
+      "item": "https://quotawatch.github.io/maine-coon-care/tools/weight-tracker.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至正文内容</a>
+  
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../favicon.svg" alt="缅因大哥养护站标志" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">缅因大哥养护站</span>
+          <span class="brand-sub">缅因猫垂直养护手册</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../breed/index.html">品种鉴别</a><a href="../diary/index.html">缪缪日记</a><a href="../search.html" class="nav-search-link">🔍 搜索</a><a href="../tools/index.html" class="nav-tools-cta is-active">5款工具</a>
+      </nav>
+
+      <div class="header-actions-mobile">
+        <a class="header-search-mini" href="../search.html" aria-label="站内搜索" title="站内搜索">🔍</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+          <span aria-hidden="true">☰</span>
+          <span>导航</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="container">
+        <div class="mobile-nav-group">
+          <div class="mobile-nav-title">六大养护栏目</div>
+          <div class="mobile-nav-grid">
+            <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../breed/index.html">品种鉴别</a><a href="../diary/index.html">缪缪日记</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group" style="margin-bottom:0;">
+          <div class="mobile-nav-title">站内搜索与 5 款实用工具</div>
+          <div class="mobile-nav-grid">
+            <a href="../search.html">🔍 站内搜索</a><a href="../tools/index.html">🧰 全部工具</a><a href="../tools/feeding-calculator.html">🥣 喂养量计算器</a><a href="../tools/vaccine-schedule.html">💉 疫苗驱虫表</a><a href="../tools/shedding-checklist.html">🪮 掉毛清理清单</a><a href="../tools/cat-age-converter.html">🎂 猫龄转人龄</a><a href="../tools/weight-tracker.html" class="is-active">⚖️ 体重记录表</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    
+<div class="container" id="weightTrackerApp">
+  <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../index.html">首页</a><span aria-hidden="true">›</span><a href="../tools/index.html">养护工具</a><span aria-hidden="true">›</span><span aria-current="page">缅因猫体重记录表</span></nav>
+
+  <section class="hub-banner no-print">
+    <span class="pill pill-sage">⚖️ 本地保存 · SVG 变化曲线 · 支持 CSV 导出</span>
+    <h1>缅因猫体重记录表与成长曲线</h1>
+    <p>记录每次称重日期与体重（kg），数据全部保存在当前浏览器本地（localStorage），自动生成响应式 SVG 折线图、变化幅度提示，并支持随时删除、清空、导出 CSV 与打印。</p>
+  </section>
+
+  <div class="tool-layout">
+    <section class="tool-panel no-print" aria-label="新增称重记录">
+      <h2 style="font-size:1.2rem;margin-bottom:12px;">1. 新增一条称重记录</h2>
+      <div id="wtErrorBox" class="form-error" role="alert"></div>
+
+      <form id="weightForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="wtDate">称重日期</label>
+          <input class="form-control" type="date" id="wtDate" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="wtKg">体重（公斤 kg）</label>
+          <input class="form-control" type="number" id="wtKg" min="0.2" max="20" step="0.01" placeholder="例如：7.85" required>
+          <span class="form-hint">范围 0.2 – 20.0 kg，建议固定每 2–4 周早饭前抱猫差值称重。</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="wtNote">备注（可选，40 字内）</label>
+          <input class="form-control" type="text" id="wtNote" maxlength="40" placeholder="例如：绝育前 / 换粮两周 / BCS 5分">
+        </div>
+
+        <div class="tool-actions" style="margin-top:6px;">
+          <button type="submit" class="btn btn-primary">➕ 保存体重记录</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="loadSampleWeightBtn">载入示例曲线</button>
+        </div>
+      </form>
+
+      <div class="callout callout-tip" style="margin-top:18px;margin-bottom:0;">
+        <div class="callout-title">📏 科学称重与控重联动建议</div>
+        <p style="font-size:0.86rem;">单次波动 100 g 以内多受饮水排便影响，重点看连续 2–3 次的趋势线。控重期每周减幅建议不超过当前体重的 <strong>0.5%–1%</strong>，配合 <a href="../feeding/weight-control-feeding-plan.html">体重管理喂食实操</a> 与 <a href="feeding-calculator.html">喂养量计算器</a> 一起用更稳妥。</p>
+      </div>
+    </section>
+
+    <section class="tool-panel" aria-label="体重统计与趋势曲线" aria-live="polite">
+      <h2 style="font-size:1.2rem;margin-bottom:14px;">2. 趋势曲线与数据概览</h2>
+
+      <div class="result-kpi-grid">
+        <div class="kpi-box kpi-highlight">
+          <div class="kpi-label">最新记录体重</div>
+          <div class="kpi-value" id="wtLatest">--</div>
+          <div class="kpi-sub" id="wtCount">共 0 条记录</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">较上次变化幅度</div>
+          <div class="kpi-value" id="wtDelta" style="font-size:1.22rem;">--</div>
+          <div class="kpi-sub" id="wtDeltaHint">记录 2 次以上自动对比</div>
+        </div>
+        <div class="kpi-box" style="grid-column: 1 / -1;">
+          <div class="kpi-label">历史记录区间（最低 – 最高）</div>
+          <div style="font-size:1.05rem;font-weight:700;color:var(--ink-primary);" id="wtMinMax">--</div>
+        </div>
+      </div>
+
+      <div id="wtEmptyState" class="empty-state-box">
+        <h3>📈 还没有体重记录</h3>
+        <p style="font-size:0.9rem;margin-bottom:14px;">在左侧输入一次称重日期与体重（kg），这里会自动绘制清晰的变化折线图；也可以先点击「载入示例曲线」预览效果。</p>
+      </div>
+
+      <div id="wtTableSection" style="display:none;">
+        <div class="chart-box" id="wtChartContainer"></div>
+
+        <h3 style="font-size:1.02rem;margin:0 0 10px;">历史称重明细（按时间倒序）</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>体重</th>
+                <th>较前次变化</th>
+                <th>备注</th>
+                <th class="no-print">操作</th>
+              </tr>
+            </thead>
+            <tbody id="wtTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="tool-actions no-print">
+          <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">📥 导出 CSV 表格</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="copyWeightSummaryBtn">📋 复制近期摘要</button>
+          <button type="button" class="btn btn-soft btn-sm" id="printWeightBtn">🖨️ 打印曲线表</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="clearAllWeightBtn">🗑️ 清空全部</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="callout callout-tool no-print">
+    <div>
+      <strong>想判断最新体重到底是大骨架还是真肥胖？</strong>
+      <p style="margin:4px 0 0;font-size:0.9rem;">对照 9 分制 BCS 摸肋骨教程与喂食梯度实操指南，科学调整每一克口粮。</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="../health/weight-management.html" class="btn btn-secondary btn-sm">BCS 评分判定 →</a>
+      <a href="../feeding/weight-control-feeding-plan.html" class="btn btn-primary btn-sm">控重喂食实操 →</a>
+    </div>
+  </div>
+
+  
+<div class="callout callout-disclaimer" role="note" aria-label="医疗健康免责声明">
+  <div class="callout-title">🩺 健康养护免责声明</div>
+  <p>本文内容仅作缅因猫日常养护与科学科普参考，<strong>不替代执业兽医的临床诊断、检验与治疗方案</strong>，亦不提供具体处方或给药剂量指导。每只猫咪体质与病史存在个体差异，若出现精神萎靡、拒食、呼吸急促、排尿异常、持续呕吐、中暑征兆或术后异常，请及时携带前往正规宠物医院就医。</p>
+</div>
+
+</div>
+
+  </main>
+
+  <button type="button" class="back-to-top no-print" id="backToTop" aria-label="返回顶部" title="返回顶部">↑</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>缅因大哥养护站</h3>
+          <p>专注大型长毛猫——缅因猫的垂直中文养护知识库与前端实用工具站。由银虎斑踏雪白爪「站长缪缪」与铲屎官大人共同整理，追求温暖、克制、可落地的日常养护指南。</p>
+          <p style="font-size:0.8rem;opacity:0.85;">健康提示：本站所有健康与饮食内容仅作日常参考，不替代执业兽医的临床诊断与治疗；猫咪出现异常症状请及时就医。</p>
+        </div>
+        <div>
+          <h4>六大栏目与检索</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">首页总览</a></li>
+            <li><a href="../search.html">站内搜索与标签</a></li>
+            <li><a href="../feeding/index.html">喂养指南（5篇）</a></li>
+            <li><a href="../grooming/index.html">掉毛清理（5篇）</a></li>
+            <li><a href="../gear/index.html">用品选购（5篇）</a></li>
+            <li><a href="../health/index.html">健康记录（5篇）</a></li>
+            <li><a href="../breed/index.html">品种鉴别（图鉴+2篇）</a></li>
+            <li><a href="../diary/index.html">缪缪日记（5篇）</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>5 款纯前端工具</h4>
+          <ul class="footer-links">
+            <li><a href="../tools/index.html">全部工具总览</a></li>
+            <li><a href="../tools/feeding-calculator.html">喂养量计算器</a></li>
+            <li><a href="../tools/vaccine-schedule.html">疫苗驱虫表生成器</a></li>
+            <li><a href="../tools/shedding-checklist.html">掉毛清理周清单</a></li>
+            <li><a href="../tools/cat-age-converter.html">猫龄转人龄计算器</a></li>
+            <li><a href="../tools/weight-tracker.html">缅因猫体重记录表</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="busuanzi-bar" aria-label="网站访问统计">
+          <span>🐾 本站总访问量 <span class="busuanzi-val" id="busuanzi_value_site_pv">--</span> 次</span>
+          <span>👥 本站总访客数 <span class="busuanzi-val" id="busuanzi_value_site_uv">--</span> 人</span>
+          <span>📖 本页阅读量 <span class="busuanzi-val" id="busuanzi_value_page_pv">--</span> 次</span>
+        </div>
+        <div>
+          <span>© 2026 缅因大哥养护站 · 纯静态中文养护站 · 内容最近核验日期：2026-12-29 · 不收集个人隐私信息</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/weight-tracker.js" defer></script>
+  <script src="../assets/js/counter-fallback.js" defer></script>
+  <script defer src="https://cn.vercount.one/js"></script>
+</body>
+</html>
