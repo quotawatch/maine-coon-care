@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>疫苗驱虫提醒表生成器（可打印/导日历） - 缅因大哥养护站</title>
+  <meta name="description" content="免费缅因猫疫苗驱虫提醒表生成器：按出生与到家日期自动排期猫三联、狂犬、1岁体检与全年驱虫节点，支持打印与手机日历导入。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FAF6F0">
+  <link rel="canonical" href="https://quotawatch.github.io/maine-coon-care/tools/vaccine-schedule.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+  <!-- Open Graph & Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="缅因大哥养护站">
+  <meta property="og:title" content="疫苗驱虫提醒表生成器（可打印/导日历） - 缅因大哥养护站">
+  <meta property="og:description" content="免费缅因猫疫苗驱虫提醒表生成器：按出生与到家日期自动排期猫三联、狂犬、1岁体检与全年驱虫节点，支持打印与手机日历导入。">
+  <meta property="og:url" content="https://quotawatch.github.io/maine-coon-care/tools/vaccine-schedule.html">
+  <meta property="og:image" content="https://quotawatch.github.io/maine-coon-care/assets/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="疫苗驱虫提醒表生成器（可打印/导日历） - 缅因大哥养护站">
+  <meta name="twitter:description" content="免费缅因猫疫苗驱虫提醒表生成器：按出生与到家日期自动排期猫三联、狂犬、1岁体检与全年驱虫节点，支持打印与手机日历导入。">
+  <meta name="twitter:image" content="https://quotawatch.github.io/maine-coon-care/assets/images/og-cover.png">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "疫苗驱虫提醒表生成器 - 缅因大哥养护站",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "url": "https://quotawatch.github.io/maine-coon-care/tools/vaccine-schedule.html",
+  "description": "输入缅因猫出生日期与到家日期，纯前端生成可打印的疫苗接种与 12 个月驱虫时间表，支持 .ics 日历文件导出。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://quotawatch.github.io/maine-coon-care/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "养护工具",
+      "item": "https://quotawatch.github.io/maine-coon-care/tools/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "疫苗驱虫提醒表生成器",
+      "item": "https://quotawatch.github.io/maine-coon-care/tools/vaccine-schedule.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至正文内容</a>
+  
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../favicon.svg" alt="缅因大哥养护站标志" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">缅因大哥养护站</span>
+          <span class="brand-sub">缅因猫垂直养护手册</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../diary/index.html">缪缪日记</a><a href="../tools/index.html" class="nav-tools-cta is-active">养护工具</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+        <span aria-hidden="true">☰</span>
+        <span>导航</span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="container">
+        <div class="mobile-nav-group">
+          <div class="mobile-nav-title">五大养护栏目</div>
+          <div class="mobile-nav-grid">
+            <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../diary/index.html">缪缪日记</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group" style="margin-bottom:0;">
+          <div class="mobile-nav-title">纯前端实用工具</div>
+          <div class="mobile-nav-grid">
+            <a href="../tools/index.html">全部工具</a><a href="../tools/feeding-calculator.html">喂养量计算器</a><a href="../tools/vaccine-schedule.html" class="is-active">疫苗驱虫表</a><a href="../tools/shedding-checklist.html">掉毛清理清单</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    
+<div class="container">
+  <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../index.html">首页</a><span aria-hidden="true">/</span><a href="../tools/index.html">养护工具</a><span aria-hidden="true">/</span><span aria-current="page">疫苗驱虫提醒表生成器</span></nav>
+
+  <section class="hub-banner hub-health no-print">
+    <span class="pill pill-sage">💉 可打印 A4 计划表 · 支持 .ics 日历导出</span>
+    <h1>缅因猫疫苗与驱虫提醒表生成器</h1>
+    <p>输入猫咪出生日期与到家日期，自动生成到家适应期、猫三联、狂犬、1 岁体检及未来 12 个月驱虫计划表，可直接打印贴冰箱或导入手机日历。</p>
+  </section>
+
+  <div class="tool-layout">
+    <section class="tool-panel no-print" aria-label="生成参数设置">
+      <h2 style="font-size:1.2rem;margin-bottom:14px;">1. 输入基础日期与饲养环境</h2>
+      <form id="scheduleForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="catNick">猫咪昵称（仅用于表头展示）</label>
+          <input class="form-control" type="text" id="catNick" maxlength="20" value="缅因大哥" placeholder="例如：缅因大哥 / 银虎斑白爪子">
+          <span class="form-hint">纯本地生成不上传服务器，请勿填写个人真实姓名、电话或住址。</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="birthDate">猫咪出生日期</label>
+          <input class="form-control" type="date" id="birthDate">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="homeDate">预计或实际到家日期</label>
+          <input class="form-control" type="date" id="homeDate">
+          <span class="form-hint">到家后建议先安排 7–14 天应激适应与观察，再开启疫苗接种。</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="firstShotDone">是否已经接种过猫三联第 1 针？</label>
+          <select class="form-control" id="firstShotDone">
+            <option value="no" selected>尚未接种首针（按满 8 周龄且适应后推算）</option>
+            <option value="yes">已接种首针（按首针日期顺延 21–28 天）</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="firstShotDateWrap" style="display:none;">
+          <label class="form-label" for="firstShotDate">第 1 针猫三联接种日期</label>
+          <input class="form-control" type="date" id="firstShotDate">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="livingEnv">日常居住环境</label>
+          <select class="form-control" id="livingEnv">
+            <option value="indoor" selected>纯室内单猫饲养</option>
+            <option value="multi">室内多猫家庭</option>
+            <option value="outdoor">偶尔外出 / 接触阳台花草或室外</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="dewormFreq">驱虫频率偏好</label>
+          <select class="form-control" id="dewormFreq">
+            <option value="standard" selected>常规稳妥（每月外驱 + 每季度体内外同驱）</option>
+            <option value="monthly">高频防护（每月广谱体内外同驱）</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="printScheduleBtn">🖨️ 打印提醒表</button>
+        <button type="button" class="btn btn-secondary" id="exportIcsBtn">📅 导出 .ics 日历提醒</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--ink-muted);margin-top:10px;margin-bottom:0;">
+        想了解各项疫苗与驱虫背后原理？阅读 <a href="../health/vaccine-deworming-guide.html">疫苗与驱虫全周期详解 →</a>
+      </p>
+    </section>
+
+    <section class="tool-panel" aria-label="生成的可打印时间表" aria-live="polite">
+      <div style="border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:16px;">
+        <h2 id="scheduleTitle" style="font-family:var(--font-serif);font-size:1.35rem;margin-bottom:6px;">缅因大哥 · 疫苗与驱虫养护提醒表</h2>
+        <p id="scheduleMeta" style="font-size:0.86rem;color:var(--ink-muted);margin:0;">--</p>
+      </div>
+
+      <h3 style="font-size:1.05rem;margin-bottom:8px;">一、核心疫苗与首年体检节点</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>参考日期 / 月龄</th>
+              <th>项目名称</th>
+              <th>操作提示</th>
+              <th>打卡</th>
+            </tr>
+          </thead>
+          <tbody id="vaccineTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:1.05rem;margin:20px 0 8px;">二、未来 12 个月驱虫计划表</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>次序</th>
+              <th>参考日期</th>
+              <th>驱虫类型</th>
+              <th>执行要点</th>
+              <th>实测记录</th>
+            </tr>
+          </thead>
+          <tbody id="dewormTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-disclaimer" style="margin-top:18px;margin-bottom:0;">
+        <div class="callout-title">🩺 免责声明与打印说明</div>
+        <p style="font-size:0.86rem;">本表仅根据常见小动物免疫与驱虫节奏生成日期参考，<strong>不替代执业兽医的临床评估、疫苗方案与给药处方</strong>。成年缅因体重常超 7.5–8 kg，驱虫用药规格请按当日实测体重遵兽医指导核对；猫咪出现异常症状请及时就医。</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+  </main>
+
+  <button type="button" class="back-to-top no-print" id="backToTop" aria-label="返回顶部" title="返回顶部">↑</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>缅因大哥养护站</h3>
+          <p>专注大型长毛猫——缅因猫的垂直中文养护知识库与前端实用工具站。由银虎斑白爪「缅因大哥」与铲屎官大人共同整理，追求温暖、克制、可落地的日常养护指南。</p>
+          <p style="font-size:0.8rem;opacity:0.85;">健康提示：本站所有健康与饮食内容仅作日常参考，不替代执业兽医的临床诊断与治疗；猫咪出现异常症状请及时就医。</p>
+        </div>
+        <div>
+          <h4>养护栏目</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">首页总览</a></li>
+            <li><a href="../feeding/index.html">喂养指南</a></li>
+            <li><a href="../grooming/index.html">掉毛清理</a></li>
+            <li><a href="../gear/index.html">用品选购</a></li>
+            <li><a href="../health/index.html">健康记录</a></li>
+            <li><a href="../diary/index.html">缪缪日记专栏</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>纯前端工具</h4>
+          <ul class="footer-links">
+            <li><a href="../tools/index.html">全部工具总览</a></li>
+            <li><a href="../tools/feeding-calculator.html">喂养量计算器</a></li>
+            <li><a href="../tools/vaccine-schedule.html">疫苗驱虫表生成器</a></li>
+            <li><a href="../tools/shedding-checklist.html">掉毛清理周清单</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="busuanzi-bar" aria-label="网站访问统计">
+          <span>🐾 本站总访问量 <span class="busuanzi-val" id="busuanzi_value_site_pv">--</span> 次</span>
+          <span>👥 本站总访客数 <span class="busuanzi-val" id="busuanzi_value_site_uv">--</span> 人</span>
+          <span>📖 本页阅读量 <span class="busuanzi-val" id="busuanzi_value_page_pv">--</span> 次</span>
+        </div>
+        <div>
+          <span>© 2026 缅因大哥养护站 · 纯静态中文养护站 · 内容最近核验日期：2026-12-29 · 不收集个人隐私信息</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/vaccine-schedule.js" defer></script>
+  <script async src="https://busuanzi.ibruce.com/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</body>
+</html>

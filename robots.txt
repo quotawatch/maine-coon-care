@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quotawatch.github.io/maine-coon-care/sitemap.xml

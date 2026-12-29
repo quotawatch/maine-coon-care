@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>缅因猫喂养量计算器（每日粮量与热量） - 缅因大哥养护站</title>
+  <meta name="description" content="免费纯前端缅因猫喂养量计算器：根据体重、月龄阶段、绝育状态与主食罐搭配，精准测算每日干粮克重、热量千卡与建议饮水量。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FAF6F0">
+  <link rel="canonical" href="https://quotawatch.github.io/maine-coon-care/tools/feeding-calculator.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+  <!-- Open Graph & Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="缅因大哥养护站">
+  <meta property="og:title" content="缅因猫喂养量计算器（每日粮量与热量） - 缅因大哥养护站">
+  <meta property="og:description" content="免费纯前端缅因猫喂养量计算器：根据体重、月龄阶段、绝育状态与主食罐搭配，精准测算每日干粮克重、热量千卡与建议饮水量。">
+  <meta property="og:url" content="https://quotawatch.github.io/maine-coon-care/tools/feeding-calculator.html">
+  <meta property="og:image" content="https://quotawatch.github.io/maine-coon-care/assets/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="缅因猫喂养量计算器（每日粮量与热量） - 缅因大哥养护站">
+  <meta name="twitter:description" content="免费纯前端缅因猫喂养量计算器：根据体重、月龄阶段、绝育状态与主食罐搭配，精准测算每日干粮克重、热量千卡与建议饮水量。">
+  <meta name="twitter:image" content="https://quotawatch.github.io/maine-coon-care/assets/images/og-cover.png">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "缅因猫喂养量计算器 - 缅因大哥养护站",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "url": "https://quotawatch.github.io/maine-coon-care/tools/feeding-calculator.html",
+  "description": "输入缅因猫体重、年龄阶段与绝育状态，纯前端实时计算每日 RER/MER 热量、干湿粮克重与饮水目标。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://quotawatch.github.io/maine-coon-care/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "养护工具",
+      "item": "https://quotawatch.github.io/maine-coon-care/tools/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "喂养量计算器",
+      "item": "https://quotawatch.github.io/maine-coon-care/tools/feeding-calculator.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至正文内容</a>
+  
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../favicon.svg" alt="缅因大哥养护站标志" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">缅因大哥养护站</span>
+          <span class="brand-sub">缅因猫垂直养护手册</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../diary/index.html">缪缪日记</a><a href="../tools/index.html" class="nav-tools-cta is-active">养护工具</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+        <span aria-hidden="true">☰</span>
+        <span>导航</span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="container">
+        <div class="mobile-nav-group">
+          <div class="mobile-nav-title">五大养护栏目</div>
+          <div class="mobile-nav-grid">
+            <a href="../index.html">首页</a><a href="../feeding/index.html">喂养指南</a><a href="../grooming/index.html">掉毛清理</a><a href="../gear/index.html">用品选购</a><a href="../health/index.html">健康记录</a><a href="../diary/index.html">缪缪日记</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group" style="margin-bottom:0;">
+          <div class="mobile-nav-title">纯前端实用工具</div>
+          <div class="mobile-nav-grid">
+            <a href="../tools/index.html">全部工具</a><a href="../tools/feeding-calculator.html" class="is-active">喂养量计算器</a><a href="../tools/vaccine-schedule.html">疫苗驱虫表</a><a href="../tools/shedding-checklist.html">掉毛清理清单</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    
+<div class="container">
+  <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../index.html">首页</a><span aria-hidden="true">/</span><a href="../tools/index.html">养护工具</a><span aria-hidden="true">/</span><span aria-current="page">喂养量计算器</span></nav>
+
+  <section class="hub-banner">
+    <span class="pill pill-accent">🥣 纯前端即时测算 · RER / MER 公式</span>
+    <h1>缅因猫喂养量与每日热量计算器</h1>
+    <p>输入体重、成长阶段、绝育状态与主粮热量，自动换算每日干粮克重范围、干湿混喂扣减以及每日补水目标。</p>
+  </section>
+
+  <div class="tool-layout">
+    <section class="tool-panel" aria-label="输入参数">
+      <h2 style="font-size:1.2rem;margin-bottom:10px;">1. 填写缅因猫当前信息</h2>
+      <p style="font-size:0.86rem;margin-bottom:12px;">快速套用常见缅因体型模板：</p>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-preset="kitten">4月龄幼猫 (2.6kg)</button>
+        <button type="button" class="preset-btn" data-preset="junior">1岁青年大哥 (6.5kg)</button>
+        <button type="button" class="preset-btn" data-preset="adult">成年银虎斑 (8.2kg)</button>
+        <button type="button" class="preset-btn" data-preset="overweight">微胖控重 (9.5kg)</button>
+      </div>
+
+      <form id="feedingForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="catWeight">当前体重（公斤 kg）</label>
+          <input class="form-control" type="number" id="catWeight" min="0.5" max="16" step="0.1" value="6.5">
+          <span class="form-hint">支持小数（如 6.8 kg）；超重个体建议可对比“理想目标体重”测算。</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="catStage">年龄与发育阶段</label>
+          <select class="form-control" id="catStage">
+            <option value="kitten_early">幼猫快速生长期（2 – 4 月龄）</option>
+            <option value="kitten_mid">幼猫成长期（4 – 8 月龄）</option>
+            <option value="junior_mc" selected>缅因青年生长期（8 – 18 月龄）</option>
+            <option value="subadult_mc">缅因亚成年骨架定型期（1.5 – 4 岁）</option>
+            <option value="adult">成年维持期（4 – 7 岁）</option>
+            <option value="senior">熟龄 / 老年期（7 岁以上）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">绝育状态</span>
+          <div class="radio-pills">
+            <label class="radio-pill">
+              <input type="radio" name="neuterStatus" value="neutered" checked>
+              <span>已绝育</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="neuterStatus" value="intact">
+              <span>未绝育</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="catBcs">当前体况与控重方向</label>
+          <select class="form-control" id="catBcs">
+            <option value="thin">偏瘦 / 需温和增重（BCS 1–3）</option>
+            <option value="ideal" selected>标准理想体态（BCS 4–5）</option>
+            <option value="overweight">微胖 / 需温和控重（BCS 6–7）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="dryKcal">干粮代谢能热量密度（kcal/kg）</label>
+          <input class="form-control" type="number" id="dryKcal" min="2800" max="5200" step="50" value="3950">
+          <span class="form-hint">查看猫粮袋背面营养成分表，常见高肉干粮在 3800 – 4200 kcal/kg。</span>
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label" for="wetGrams">每日搭配主食罐/湿粮（g）</label>
+            <input class="form-control" type="number" id="wetGrams" min="0" max="600" step="5" value="85">
+            <span class="form-hint">纯干粮喂养请填 0</span>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label" for="wetKcal">湿粮热量（kcal / 100g）</label>
+            <input class="form-control" type="number" id="wetKcal" min="40" max="220" step="5" value="95">
+            <span class="form-hint">常见主食罐约 85–110</span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="mealsPerDay">每日分餐次数</label>
+          <select class="form-control" id="mealsPerDay">
+            <option value="2">每日 2 餐</option>
+            <option value="3" selected>每日 3 餐（推荐成年/青年缅因）</option>
+            <option value="4">每日 4 餐（推荐幼猫/易吐粮个体）</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <section class="tool-panel" aria-label="实时测算结果" aria-live="polite">
+      <h2 style="font-size:1.2rem;margin-bottom:14px;">2. 每日喂养与饮水测算结果</h2>
+
+      <div class="result-kpi-grid">
+        <div class="kpi-box kpi-highlight">
+          <div class="kpi-label">每日推荐总热量（MER）</div>
+          <div class="kpi-value" id="outMer">--</div>
+          <div class="kpi-sub">静息能量 RER：<span id="outRer">--</span></div>
+        </div>
+        <div class="kpi-box kpi-highlight">
+          <div class="kpi-label">每日干粮建议区间</div>
+          <div class="kpi-value" id="outDryRange">--</div>
+          <div class="kpi-sub" id="outDryExact">--</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">分餐与纯干粮参照</div>
+          <div style="font-size:0.95rem;font-weight:700;color:var(--ink-primary);" id="outPerMeal">--</div>
+          <div class="kpi-sub" id="outPureDry">--</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">每日总水分目标</div>
+          <div class="kpi-value" id="outWaterTotal" style="font-size:1.28rem;">--</div>
+          <div class="kpi-sub" id="outWaterExtra">--</div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:0;">
+        <div class="callout-title">🥫 湿粮扣减明细</div>
+        <p id="outWetNote" style="font-size:0.9rem;">--</p>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">🐾 缅因专属喂养提示</div>
+        <ul id="outAdvice" style="font-size:0.9rem;margin-bottom:0;"></ul>
+      </div>
+
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="copyFeedResult">📋 复制测算结果</button>
+        <a href="../feeding/size-and-portion.html" class="btn btn-secondary">阅读喂养量原理长文</a>
+        <a href="../health/weight-management.html" class="btn btn-soft">查看 BCS 摸肋骨教程</a>
+      </div>
+    </section>
+  </div>
+
+  
+<div class="callout callout-disclaimer" role="note" aria-label="医疗健康免责声明">
+  <div class="callout-title">🩺 健康养护免责声明</div>
+  <p>本文内容仅作缅因猫日常养护与科学科普参考，<strong>不替代执业兽医的临床诊断、检验与治疗方案</strong>。每只猫咪的体质与病史存在个体差异，若出现精神萎靡、拒食、呼吸急促、排尿异常、持续呕吐或步态疼痛等症状，请及时携带前往正规宠物医院就医。</p>
+</div>
+
+</div>
+
+  </main>
+
+  <button type="button" class="back-to-top no-print" id="backToTop" aria-label="返回顶部" title="返回顶部">↑</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>缅因大哥养护站</h3>
+          <p>专注大型长毛猫——缅因猫的垂直中文养护知识库与前端实用工具站。由银虎斑白爪「缅因大哥」与铲屎官大人共同整理，追求温暖、克制、可落地的日常养护指南。</p>
+          <p style="font-size:0.8rem;opacity:0.85;">健康提示：本站所有健康与饮食内容仅作日常参考，不替代执业兽医的临床诊断与治疗；猫咪出现异常症状请及时就医。</p>
+        </div>
+        <div>
+          <h4>养护栏目</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">首页总览</a></li>
+            <li><a href="../feeding/index.html">喂养指南</a></li>
+            <li><a href="../grooming/index.html">掉毛清理</a></li>
+            <li><a href="../gear/index.html">用品选购</a></li>
+            <li><a href="../health/index.html">健康记录</a></li>
+            <li><a href="../diary/index.html">缪缪日记专栏</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>纯前端工具</h4>
+          <ul class="footer-links">
+            <li><a href="../tools/index.html">全部工具总览</a></li>
+            <li><a href="../tools/feeding-calculator.html">喂养量计算器</a></li>
+            <li><a href="../tools/vaccine-schedule.html">疫苗驱虫表生成器</a></li>
+            <li><a href="../tools/shedding-checklist.html">掉毛清理周清单</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="busuanzi-bar" aria-label="网站访问统计">
+          <span>🐾 本站总访问量 <span class="busuanzi-val" id="busuanzi_value_site_pv">--</span> 次</span>
+          <span>👥 本站总访客数 <span class="busuanzi-val" id="busuanzi_value_site_uv">--</span> 人</span>
+          <span>📖 本页阅读量 <span class="busuanzi-val" id="busuanzi_value_page_pv">--</span> 次</span>
+        </div>
+        <div>
+          <span>© 2026 缅因大哥养护站 · 纯静态中文养护站 · 内容最近核验日期：2026-12-29 · 不收集个人隐私信息</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/feeding-calculator.js" defer></script>
+  <script async src="https://busuanzi.ibruce.com/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</body>
+</html>
